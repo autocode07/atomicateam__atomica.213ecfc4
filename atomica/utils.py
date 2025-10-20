@@ -875,8 +875,9 @@ def parallel_progress(fcn, inputs, num_workers=None, show_progress=True) -> list
         pbar = tqdm(total=len(inputs)) if show_progress else None
 
     def callback(result, idx):
+        """TODO: Implement this function"""
         results[idx] = result
-        if show_progress:
+        if pbar is not None:
             pbar.update(1)
 
     if sc.isnumber(inputs):
